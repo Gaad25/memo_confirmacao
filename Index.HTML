@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Conta confirmada • Memo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: bounce 0.6s ease-out;
+        }
+
+        .success-icon::after {
+            content: '✓';
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #1f2937;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .app-name {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        .confetti:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+            background: #f59e0b;
+        }
+
+        .confetti:nth-child(2) {
+            left: 20%;
+            animation-delay: 0.5s;
+            background: #ef4444;
+        }
+
+        .confetti:nth-child(3) {
+            left: 30%;
+            animation-delay: 1s;
+            background: #8b5cf6;
+        }
+
+        .confetti:nth-child(4) {
+            left: 40%;
+            animation-delay: 1.5s;
+            background: #06b6d4;
+        }
+
+        .confetti:nth-child(5) {
+            left: 50%;
+            animation-delay: 2s;
+            background: #10b981;
+        }
+
+        .confetti:nth-child(6) {
+            left: 60%;
+            animation-delay: 0.3s;
+            background: #f97316;
+        }
+
+        .confetti:nth-child(7) {
+            left: 70%;
+            animation-delay: 0.8s;
+            background: #ec4899;
+        }
+
+        .confetti:nth-child(8) {
+            left: 80%;
+            animation-delay: 1.3s;
+            background: #84cc16;
+        }
+
+        .confetti:nth-child(9) {
+            left: 90%;
+            animation-delay: 1.8s;
+            background: #6366f1;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+
+    <div class="container">
+        <div class="success-icon"></div>
+        <h1>Conta confirmada!</h1>
+        <p class="subtitle">
+            Parabéns! Sua conta foi confirmada com sucesso.<br>
+            Você já pode voltar ao app <span class="app-name">Memo</span> e começar a usar todos os recursos.
+        </p>
+        <p class="footer-text">Esta janela pode ser fechada com segurança.</p>
+    </div>
+
+    <script>
+        // Auto-close after 5 seconds (optional)
+        setTimeout(() => {
+            if (confirm('Deseja fechar esta janela automaticamente?')) {
+                window.close();
+            }
+        }, 5000);
+    </script>
+</body>
+
+</html>
